@@ -11,4 +11,8 @@ test('课程数据包含七天路径与实践学习字段', () => {
   assert.match(source, /walkthrough:/);
   assert.match(source, /practice:/);
   assert.match(source, /review:/);
+  assert.match(source, /const basics = \[/);
+  assert.match(source, /变量与类型/);
+  assert.match(source, /编译与调试/);
+  assert.match(source, /example:/);
 });

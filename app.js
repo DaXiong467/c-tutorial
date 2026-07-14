@@ -8,6 +8,17 @@ const roadmap = [
   { day:'第 7 天', title:'综合复盘', detail:'把多个概念写进一个小程序', modules:[] }
 ];
 
+const basics = [
+  {title:'变量与类型',explanation:'变量是有类型的存储位置；类型决定它如何被解释。',example:'int age = 18;\ndouble price = 9.9;',mistake:'不要把 double 当作 int 输出。',practice:'声明一个 int count 并赋值为 0。',answer:'int count = 0;'},
+  {title:'输入与输出',explanation:'printf 输出数据，scanf 把输入写入变量。',example:'int n;\nscanf("%d", &n);\nprintf("%d\\n", n);',mistake:'scanf 需要变量地址。',practice:'读入一个整数并输出两倍。',answer:'int n;\nscanf("%d", &n);\nprintf("%d\\n", n * 2);'},
+  {title:'表达式与运算符',explanation:'表达式计算出值；= 是赋值，== 才是比较。',example:'int total = 3 + 4 * 2; // 11',mistake:'条件判断中误写 =。',practice:'写出判断 n 是否等于 10 的条件。',answer:'n == 10'},
+  {title:'分支',explanation:'if 根据条件选择执行路径。',example:'if (score >= 60) puts("pass");\nelse puts("retry");',mistake:'条件后不要多写分号。',practice:'n 为偶数时输出 even。',answer:'if (n % 2 == 0) puts("even");'},
+  {title:'循环',explanation:'循环重复执行，先明确初始化、条件和更新。',example:'for (int i = 0; i < 3; i++)\n  printf("%d\\n", i);',mistake:'忘记更新变量会造成死循环。',practice:'计算 1 到 n 的和。',answer:'int sum = 0;\nfor (int i = 1; i <= n; i++) sum += i;'},
+  {title:'函数',explanation:'函数把可复用的操作命名，并用参数接收输入。',example:'int add(int a, int b) {\n  return a + b;\n}',mistake:'非 void 函数要返回对应类型的值。',practice:'写 square，返回整数平方。',answer:'int square(int n) {\n  return n * n;\n}'},
+  {title:'作用域',explanation:'局部变量只在自己的代码块中有效。',example:'int f(void) {\n  int x = 1;\n  return x;\n}',mistake:'不要返回局部变量的地址。',practice:'说明循环中的 i 能否在循环外使用。',answer:'不能。i 在 for 的代码块结束后离开作用域。'},
+  {title:'编译与调试',explanation:'编译器把源代码转换为程序；警告常常提示真实错误。',example:'gcc -Wall -Wextra main.c -o main',mistake:'不要忽略 warning。',practice:'写出开启常用警告的编译命令。',answer:'gcc -Wall -Wextra main.c -o main'}
+];
+
 const courses = [
   { short:'指针', title:'内存与指针', goal:'把“变量有地址”变成可推演的直觉。',
     concepts:['变量保存值，地址标识这个值放在哪里。','&x 取得 x 的地址；*p 沿地址读写 x。','解引用前，指针必须指向有效对象。'],
@@ -132,6 +143,18 @@ function renderRoadmap() {
   document.querySelector('#weeklyBar').style.width = `${Math.round(completed / courses.length * 100)}%`;
 }
 
+function renderBasics() {
+  const tabs = basics.map((item, index) => `<button class="module-tab ${index === 0 ? 'selected' : ''}" data-basic="${index}"><strong>${item.title}</strong></button>`).join('');
+  document.querySelector('#basicTabs').innerHTML = tabs;
+  const show = index => {
+    const item = basics[index];
+    document.querySelector('#basicLesson').innerHTML = `<article class="module-card basic-card"><div class="module-header"><div><p class="section-kicker">基础 ${index + 1}</p><h3>${item.title}</h3><p>${item.explanation}</p></div></div><div class="module-columns"><div><h4>最小示例</h4><pre class="lesson-code"><code>${item.example}</code></pre><div class="warning"><strong>常见错误</strong><p>${item.mistake}</p></div></div><div><h4>马上练习</h4><p class="basic-practice">${item.practice}</p><button class="reveal-button" data-reveal="basic-answer">查看参考答案</button><pre id="basic-answer" class="practice-answer hidden"><code>${item.answer}</code></pre></div></div></article>`;
+    document.querySelectorAll('[data-basic]').forEach(tab => tab.classList.toggle('selected', Number(tab.dataset.basic) === index));
+  };
+  document.querySelectorAll('[data-basic]').forEach(tab => tab.addEventListener('click', () => show(Number(tab.dataset.basic))));
+  show(0);
+}
+
 function renderCourse() {
   document.querySelector('#moduleTabs').innerHTML = courses.map((course, index) => `<button class="module-tab ${index === activeCourse ? 'selected' : ''}" data-module="${index}">模块 ${index + 1}<strong>${course.short}</strong></button>`).join('');
   const course = courses[activeCourse];
@@ -193,6 +216,7 @@ document.querySelector('#resetProgress').addEventListener('click', () => {
 });
 
 renderRoadmap();
+renderBasics();
 renderCourse();
 renderChallenges();
 renderCodeChecks();

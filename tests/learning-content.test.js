@@ -22,4 +22,6 @@ test('统一课程工作台包含12章、搜索和章节渲染', () => {
   assert.match(source, /exercises:\[/);
   assert.match(source, /本章练习/);
   assert.doesNotMatch(source, /读代码/);
+  assert.match(source, /sidebarCollapsed/);
+  assert.match(source, /sidebarToggle/);
 });

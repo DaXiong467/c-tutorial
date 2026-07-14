@@ -14,15 +14,17 @@
 <body>
   <div class="workbench">
     <aside class="course-sidebar">
-      <a class="brand" href="#top"><span class="brand-mark">C</span><span>C Path</span></a>
-      <label class="search-box"><span>⌕</span><input id="chapterSearch" type="search" placeholder="搜索章节" /></label>
-      <p class="side-label">12 章课程</p>
-      <nav id="chapterNav" class="chapter-nav" aria-label="课程目录"></nav>
-      <div class="side-progress"><div class="progress-heading"><span>课程进度</span><strong id="coursePercent">0%</strong></div><div class="track"><span id="courseBar"></span></div><p><span id="courseDone">0</span> / 12 章已完成</p></div>
+      <div class="sidebar-header"><a class="brand" href="#top"><span class="brand-mark">C</span><span class="brand-title">C Path</span></a><button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="收起导航栏" title="收起导航栏">‹</button></div>
+      <div class="sidebar-content">
+        <label class="search-box"><span>⌕</span><input id="chapterSearch" type="search" placeholder="搜索章节" /></label>
+        <p class="side-label">12 章课程</p>
+        <nav id="chapterNav" class="chapter-nav" aria-label="课程目录"></nav>
+        <div class="side-progress"><div class="progress-heading"><span>课程进度</span><strong id="coursePercent">0%</strong></div><div class="track"><span id="courseBar"></span></div><p><span id="courseDone">0</span> / 12 章已完成</p></div>
+        <section class="side-plan"><p class="side-label">10 天学习计划</p><div id="planList" class="plan-list"></div></section>
+      </div>
     </aside>
     <main id="top" class="workspace-main">
       <header class="workspace-header"><div><p class="eyebrow">C 语言学习工作台</p><h1 id="chapterTitle">从零到项目实战</h1></div><button id="resetProgress" class="icon-button" title="重置学习进度">↻</button></header>
-      <section class="study-plan"><div><p class="section-kicker">10 天学习计划</p><h2>按计划学，也能自由跳章</h2></div><div id="planList" class="plan-list"></div></section>
       <article id="chapterReader" class="chapter-reader"></article>
     </main>
   </div>

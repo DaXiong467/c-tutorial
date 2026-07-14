@@ -3,6 +3,122 @@
   gap: 12px;
 }
 
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-header .brand {
+  padding-bottom: 24px;
+}
+
+.sidebar-toggle {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: #56647a;
+  font: 22px/1 var(--sans);
+  cursor: pointer;
+}
+
+.side-plan {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.side-plan .side-label {
+  margin: 0 0 8px;
+}
+
+.side-plan .plan-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  overflow: visible;
+}
+
+.side-plan .plan-item {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 42px 1fr;
+  gap: 7px;
+  padding: 7px 8px;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+}
+
+.side-plan .plan-item span {
+  margin: 0;
+}
+
+.side-plan .plan-item:hover {
+  border-color: transparent;
+  background: var(--blue-soft);
+}
+
+.nav-collapsed {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.nav-collapsed .course-sidebar {
+  padding: 17px;
+  overflow: hidden;
+}
+
+.nav-collapsed .sidebar-content,
+.nav-collapsed .brand-title {
+  display: none;
+}
+
+.nav-collapsed .sidebar-header {
+  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nav-collapsed .sidebar-header .brand,
+.nav-collapsed .sidebar-toggle {
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 960px) {
+  .nav-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-collapsed .course-sidebar {
+    padding: 18px 24px;
+    overflow: visible;
+  }
+
+  .nav-collapsed .sidebar-content {
+    display: block;
+  }
+
+  .nav-collapsed .brand-title {
+    display: inline;
+  }
+
+  .nav-collapsed .sidebar-header {
+    flex-direction: row;
+  }
+
+  .nav-collapsed .sidebar-header .brand {
+    padding-bottom: 24px;
+  }
+
+  .nav-collapsed .sidebar-toggle {
+    display: none;
+  }
+}
+
 .chapter-end-review {
   display: flex;
   align-items: center;
@@ -49,6 +165,19 @@
 }
 
 @media (max-width: 600px) {
+  .nav-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-collapsed .course-sidebar {
+    padding: 16px;
+    overflow: visible;
+  }
+
+  .side-plan .plan-list {
+    grid-template-columns: 1fr;
+  }
+
   .chapter-end-review {
     align-items: stretch;
     flex-direction: column;

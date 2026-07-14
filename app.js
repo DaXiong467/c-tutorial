@@ -86,6 +86,7 @@ const saved = JSON.parse(localStorage.getItem('c-path-progress') || '{}');
 saved.completedChapters = saved.completedChapters || [];
 saved.practiceDrafts = saved.practiceDrafts || {};
 saved.completedPractices = saved.completedPractices || {};
+saved.sidebarCollapsed = saved.sidebarCollapsed || false;
 let activeId = 'ch01';
 
 
@@ -98,6 +99,15 @@ function updateProgress() {
   document.querySelector('#courseDone').textContent = completed;
   document.querySelector('#coursePercent').textContent = `${percent}%`;
   document.querySelector('#courseBar').style.width = `${percent}%`;
+}
+
+function updateSidebar() {
+  const collapsed = saved.sidebarCollapsed;
+  document.querySelector('.workbench').classList.toggle('nav-collapsed', collapsed);
+  const button = document.querySelector('#sidebarToggle');
+  button.textContent = collapsed ? '›' : '‹';
+  button.setAttribute('aria-label', collapsed ? '展开导航栏' : '收起导航栏');
+  button.title = collapsed ? '展开导航栏' : '收起导航栏';
 }
 
 function renderNav(query = '') {
@@ -159,6 +169,8 @@ document.addEventListener('click', event => {
 });
 document.querySelector('#chapterSearch').addEventListener('input', searchChapters);
 document.querySelector('#resetProgress').addEventListener('click', () => { localStorage.removeItem('c-path-progress'); location.reload(); });
+document.querySelector('#sidebarToggle').addEventListener('click', () => { saved.sidebarCollapsed = !saved.sidebarCollapsed; save(); updateSidebar(); });
+updateSidebar();
 updateProgress();
 renderNav();
 renderPlan();

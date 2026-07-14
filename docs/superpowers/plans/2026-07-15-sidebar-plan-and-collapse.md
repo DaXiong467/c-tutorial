@@ -16,14 +16,14 @@
 - Modify: `D:\study\workshop\tests\learning-content.test.js`
 - Test: `D:\study\workshop\tests\learning-content.test.js`
 
-- [ ] **Step 1: Add assertions**
+- [x] **Step 1: Add assertions**
 
 ```js
 assert.match(source, /sidebarCollapsed/);
 assert.match(source, /sidebarToggle/);
 ```
 
-- [ ] **Step 2: Run `npm test`**
+- [x] **Step 2: Run `npm test`**
 
 Expected: FAIL because the collapse state and handler do not yet exist.
 
@@ -34,10 +34,10 @@ Expected: FAIL because the collapse state and handler do not yet exist.
 - Modify: `D:\study\workshop\app.js`
 - Modify: `D:\study\workshop\chapter-end-review.css`
 
-- [ ] **Step 1: Move `#planList` into the sidebar and add `#sidebarToggle`.**
-- [ ] **Step 2: Persist and apply the collapse state from `app.js`.**
-- [ ] **Step 3: Add desktop collapse and mobile expanded rules.**
-- [ ] **Step 4: Run `npm test` and `node --check app.js`.**
+- [x] **Step 1: Move `#planList` into the sidebar and add `#sidebarToggle`.**
+- [x] **Step 2: Persist and apply the collapse state from `app.js`.**
+- [x] **Step 3: Add desktop collapse and mobile expanded rules.**
+- [x] **Step 4: Run `npm test` and `node --check app.js`.**
 
 ### Task 3: Verify And Commit
 
@@ -47,6 +47,6 @@ Expected: FAIL because the collapse state and handler do not yet exist.
 - Modify: `D:\study\workshop\chapter-end-review.css`
 - Modify: `D:\study\workshop\tests\learning-content.test.js`
 
-- [ ] **Step 1: Run `npm test` and `node --test tests/markdown-renderer.test.js`.**
-- [ ] **Step 2: Request `/`, `/app.js`, `/style.css`, and `/chapter-end-review.css` from the local service.**
-- [ ] **Step 3: Commit the verified files with message `feat: move plan into collapsible sidebar`.**
+- [x] **Step 1: Run `npm test` and `node --test tests/markdown-renderer.test.js`.**
+- [x] **Step 2: Request `/`, `/app.js`, `/style.css`, and `/chapter-end-review.css` from the local service.**
+- [x] **Step 3: Commit the verified files with message `feat: move plan into collapsible sidebar`.**

@@ -68,7 +68,9 @@ function renderChapter() {
   const lesson = renderLessonMarkdown(source);
   const completed = saved.completedChapters.includes(chapter.id);
   document.querySelector('#chapterTitle').textContent = chapter.title;
-  document.querySelector('#chapterReader').innerHTML = `<div class="reader-lesson">${lesson}</div><aside class="chapter-tools"><p class="section-kicker">本章复盘</p><h4>学完要能做到</h4><ul>${chapter.review.map(item => `<li>${item}</li>`).join('')}</ul><button id="completeChapter" class="secondary-button">${completed ? '已完成本章 ✓' : '标记为已完成'}</button></aside><section id="practiceWorkspace" class="practice-workspace"></section>`;
+  const reader = document.querySelector('#chapterReader');
+  reader.innerHTML = `<div class="reader-lesson"></div><aside class="chapter-tools"><p class="section-kicker">本章复盘</p><h4>学完要能做到</h4><ul>${chapter.review.map(item => `<li>${item}</li>`).join('')}</ul><button id="completeChapter" class="secondary-button">${completed ? '已完成本章 ✓' : '标记为已完成'}</button></aside><section id="practiceWorkspace" class="practice-workspace"></section>`;
+  reader.querySelector('.reader-lesson').innerHTML = lesson;
   document.querySelector('#completeChapter').addEventListener('click', () => {
     if (!saved.completedChapters.includes(chapter.id)) saved.completedChapters.push(chapter.id);
     save(); updateProgress(); renderNav(document.querySelector('#chapterSearch').value); renderChapter();

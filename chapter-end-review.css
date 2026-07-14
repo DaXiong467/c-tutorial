@@ -36,6 +36,18 @@
   white-space: nowrap;
 }
 
+.exercise-example {
+  margin: 12px 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid #e0e8f6;
+  border-radius: 6px;
+  background: #f8faff;
+  color: #4f5d72;
+  font: 13px/1.6 var(--mono);
+  white-space: pre-wrap;
+}
+
 @media (max-width: 600px) {
   .chapter-end-review {
     align-items: stretch;

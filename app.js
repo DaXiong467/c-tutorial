@@ -3,9 +3,9 @@ const roadmap = [
   { day:'第 2 天', title:'数组与字符串', detail:'连续内存、下标和 \0', modules:[1] },
   { day:'第 3 天', title:'结构体与枚举', detail:'组织数据与表达状态', modules:[2] },
   { day:'第 4 天', title:'位运算与宏', detail:'掩码、移位和预处理', modules:[3, 5] },
-  { day:'第 5 天', title:'动态内存', detail:'申请、检查、释放', modules:[4] },
-  { day:'第 6 天', title:'函数指针与数据结构', detail:'回调、链表、栈和队列', modules:[6, 7] },
-  { day:'第 7 天', title:'综合复盘', detail:'把多个概念写进一个小程序', modules:[] }
+  { day:'第 5 天', title:'内存与文件', detail:'申请、检查、释放与持久化', modules:[4, 8] },
+  { day:'第 6 天', title:'回调、数据结构与调试', detail:'函数指针、链表、栈、队列和定位错误', modules:[6, 7, 9] },
+  { day:'第 7 天', title:'综合项目实战', detail:'完成学生成绩管理小项目', modules:[] }
 ];
 
 const basics = [
@@ -99,7 +99,23 @@ const courses = [
     practice:[
       {title:'读代码：头插顺序',task:'为什么要先 node->next = head，再 head = node？',hint:'新节点需要先记住原来的链表。',answer:'先接上旧链表才不会丢失入口；然后更新 head，让新节点成为第一项。',review:'指针更新顺序决定链表是否仍可访问。'},
       {title:'动手写：释放链表',task:'实现 destroy(Node *head)，释放全部节点。',hint:'释放当前节点前先保存 next。',answer:'void destroy(Node *head) {\n  while (head != NULL) {\n    Node *next = head->next;\n    free(head);\n    head = next;\n  }\n}',review:'free 后不读取 head；下一个地址要在 free 前保存。'}],
-    review:['能说明链表、栈、队列的访问顺序。','能写出头插的两步。','能安全遍历并释放链表。'] }
+    review:['能说明链表、栈、队列的访问顺序。','能写出头插的两步。','能安全遍历并释放链表。'] },
+  { short:'文件', title:'文件操作', goal:'把程序数据安全地读入文件或写入文件。',
+    concepts:['fopen 返回 FILE *；失败时返回 NULL。','读写完成后必须 fclose。','文本模式常用 fprintf、fscanf、fgets。'],
+    explanation:'文件让程序结束后数据仍然保留。把 fopen 看成打开一本笔记：打开失败不能继续读写，用完必须合上。',
+    walkthrough:['fopen 以写入模式打开 scores.txt。','先检查 file 是否为 NULL。','fprintf 写入文本，fclose 刷新并关闭文件。'],
+    code:'FILE *file = fopen("scores.txt", "w");\nif (file == NULL) return 1;\nfprintf(file, "%s %d\\n", "Lin", 95);\nfclose(file);',
+    mistake:'不要在 fopen 失败后直接 fprintf，也不要忘记 fclose。',
+    practice:[{title:'读代码：打开模式',task:'"a" 模式的用途是什么？',hint:'想想 append 的含义。',answer:'以追加方式写入，内容会加在原文件末尾。',review:'选择模式前先明确是读取、覆盖还是追加。'},{title:'动手写：安全打开',task:'写一个只读打开文件的检查骨架。',hint:'fopen 后立刻检查 NULL。',answer:'FILE *file = fopen("data.txt", "r");\nif (file == NULL) {\n  perror("data.txt");\n  return 1;\n}',review:'perror 能输出系统给出的失败原因。'}],
+    review:['知道 FILE * 的作用。','能检查 fopen 失败。','能让 fopen 与 fclose 配对。'] },
+  { short:'调试', title:'调试与最佳实践', goal:'用编译器警告和小步骤定位程序错误。',
+    concepts:['先开启 -Wall -Wextra，再处理每条警告。','断点用于观察变量在某一行的状态。','未初始化变量、越界和 use-after-free 都可能造成未定义行为。'],
+    explanation:'调试不是猜。先让编译器告诉你可疑处，再用最小输入复现，逐行检查变量值和边界条件。',
+    walkthrough:['用 -Wall -Wextra 编译得到警告。','把问题缩小到最短可复现代码。','在改变状态前后观察变量和数组下标。'],
+    code:'gcc -Wall -Wextra main.c -o main\n// 再用小输入运行，逐步检查输出',
+    mistake:'不要因为程序“能运行”就忽略 warning；很多错误只是在某些输入下才出现。',
+    practice:[{title:'读代码：数组边界',task:'int a[3]; a[3] = 1; 的问题是什么？',hint:'合法下标从哪里到哪里？',answer:'越界。合法下标是 0、1、2；a[3] 是未定义行为。',review:'数组长度为 n 时最大下标是 n - 1。'},{title:'动手写：开启警告',task:'写出 gcc 的常用警告编译命令。',hint:'使用 -Wall 和 -Wextra。',answer:'gcc -Wall -Wextra main.c -o main',review:'把警告当成待修复的问题，而不是噪音。'}],
+    review:['会开启常用编译警告。','知道如何缩小复现范围。','能识别常见越界和未初始化问题。'] }
 ];
 
 const codeChecks = [
@@ -116,7 +132,8 @@ const codeChecks = [
 const challenges = [
   { title:'综合 1：成绩统计', task:'用结构体保存 3 名学生，使用数组遍历并打印最高分。', hint:'先定义 Student，再写一个接收数组和长度的函数。', answer:'int best_score(const Student list[], size_t n) {\n  int best = list[0].score;\n  for (size_t i = 1; i < n; i++)\n    if (list[i].score > best) best = list[i].score;\n  return best;\n}' },
   { title:'综合 2：动态整数表', task:'申请 n 个 int，读入数据后计算平均值并释放。', hint:'申请、检查、使用、释放按这个顺序写。', answer:'int *nums = malloc(n * sizeof *nums);\nif (nums == NULL) return 1;\n/* 读取并求和 */\nfree(nums);' },
-  { title:'综合 3：命令表', task:'用函数指针把 add 和 multiply 放进一个简单命令表。', hint:'每个函数的参数和返回值必须一致。', answer:'typedef int (*Operation)(int, int);\nOperation ops[] = { add, multiply };\nint result = ops[0](2, 3);' }
+  { title:'综合 3：命令表', task:'用函数指针把 add 和 multiply 放进一个简单命令表。', hint:'每个函数的参数和返回值必须一致。', answer:'typedef int (*Operation)(int, int);\nOperation ops[] = { add, multiply };\nint result = ops[0](2, 3);' },
+  { title:'综合 4：学生成绩管理', task:'读取学生姓名和分数，保存到结构体数组，计算最高分并写入文件。', hint:'拆成 read_student、best_score、save_report 三个函数。', answer:'typedef struct { char name[20]; int score; } Student;\n// 先填充 Student 数组，再遍历求最高分，最后用 fprintf 写入报告。' }
 ];
 
 const saved = JSON.parse(localStorage.getItem('c-path-progress') || '{}');

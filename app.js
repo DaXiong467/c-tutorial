@@ -57,7 +57,7 @@ function renderPlan() {
 function renderChapter() {
   const chapter = chapterById(activeId);
   const source = chapters[chapter.id] || '';
-  const lesson = source.replace(/^# (.+)$/gm, '<h2>$1</h2>').replace(/^## (.+)$/gm, '<h3>$1</h3>').replace(/^### (.+)$/gm, '<h4>$1</h4>').replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+  const lesson = renderLessonMarkdown(source);
   const completed = saved.completedChapters.includes(chapter.id);
   document.querySelector('#chapterTitle').textContent = chapter.title;
   document.querySelector('#chapterReader').innerHTML = `<div class="reader-lesson">${lesson}</div><aside class="chapter-tools"><p class="section-kicker">本章练习</p><h3>${chapter.practice}</h3><button class="reveal-button" data-reveal="chapter-answer">查看参考答案</button><pre id="chapter-answer" class="practice-answer hidden"><code>${chapter.answer}</code></pre><h4>学完要能做到</h4><ul>${chapter.review.map(item => `<li>${item}</li>`).join('')}</ul><button id="completeChapter" class="secondary-button">${completed ? '已完成本章 ✓' : '标记为已完成'}</button></aside>`;

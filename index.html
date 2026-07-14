@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>C Path | C 语言进阶学习</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">C</span><span>C Path</span></a>
+      <p class="side-label">学习空间</p>
+      <nav class="nav-list">
+        <a class="nav-item active" href="#top"><span>⌂</span>学习总览</a><a class="nav-item" href="#path"><span>◎</span>学习路径</a><a class="nav-item" href="#course"><span>▤</span>课程知识库</a><a class="nav-item" href="#practice"><span>&lt;/&gt;</span>动手练习</a><a class="nav-item" href="#quiz"><span>?</span>知识自测</a>
+      </nav>
+      <div class="side-progress"><div class="progress-heading"><span>本周进度</span><strong id="weeklyPercent">12%</strong></div><div class="track"><span id="weeklyBar" style="width:12%"></span></div><p><span id="weeklyDone">1</span> / 8 个学习单元</p></div>
+      <div class="side-tip"><span>TIP</span><p>每次学习后，花 3 分钟用自己的话复述概念。</p></div>
+    </aside>
+    <main id="top" class="main-content">
+      <header class="topbar"><div><p class="eyebrow">你的 C 语言训练营</p><h1>从“能写”到“理解”</h1></div><button id="resetProgress" class="icon-button" title="重置学习进度">↻</button></header>
+      <section class="focus-panel"><div class="focus-copy"><p class="section-kicker">今日专注 · 第 1 周</p><h2>指针：理解变量背后的地址</h2><p>先建立内存、地址和解引用的直觉。这是后续数组、动态内存和链表的共同基础。</p><div class="focus-meta"><span>⏱ 约 35 分钟</span><span>◉ 概念 + 演练</span></div><a class="primary-button" href="#lesson">开始本节学习 <span>→</span></a></div><div class="memory-visual"><div class="memory-title">Memory Map</div><div class="memory-row"><span class="addr">0x7fff</span><span class="cell value-cell">42</span><span>score</span></div><div class="memory-row"><span class="addr">0x7ff8</span><span class="cell pointer-cell">0x7fff</span><span>ptr</span></div><div class="memory-arrow">↑ ptr 指向 score 的地址</div></div></section>
+      <section id="path" class="section-block"><div class="section-heading"><div><p class="section-kicker">8 周学习规划</p><h2>按依赖关系向前走</h2></div><p class="muted">每周 4 天，每天 30-45 分钟</p></div><div id="roadmap" class="roadmap"></div></section>
+      <section id="course" class="section-block course-section"><div class="section-heading"><div><p class="section-kicker">完整课程知识库</p><h2>每个主题都要学到能写出来</h2></div><p class="muted">选择一个模块，按“概念 → 示例 → 误区 → 任务”学习</p></div><div id="moduleTabs" class="module-tabs"></div><div id="moduleLesson" class="module-lesson"></div></section>
+      <section id="lesson" class="lesson-layout"><article class="lesson-card"><div class="lesson-head"><div><p class="section-kicker">正在学习 · 模块 01</p><h2>指针到底是什么？</h2></div><span class="lesson-badge">核心概念</span></div><p class="lesson-intro">把变量想成内存中的一个盒子。变量名帮你找到盒子，地址告诉你盒子在哪里；指针变量则专门保存这个地址。</p><div class="code-panel"><div class="code-top"><span>pointer.c</span><button id="explainCode" class="text-button">逐行解释</button></div><pre><code><i>int</i> score = <b>42</b>;
+<i>int</i> *ptr = &amp;score;
+
+printf(<em>"%d\n"</em>, *ptr); <span>// 输出 42</span></code></pre></div><div id="codeExplanation" class="explanation hidden"><strong>读法：</strong><code>&amp;score</code> 是 score 的地址；<code>ptr</code> 保存该地址；<code>*ptr</code> 沿着地址取回 score 的值。</div><div class="concept-grid"><div><span>01</span><h3>&amp; 取地址</h3><p>拿到变量在内存中的位置。</p></div><div><span>02</span><h3>* 解引用</h3><p>通过地址访问或修改那个位置的值。</p></div><div><span>03</span><h3>类型很重要</h3><p>指针类型决定一次读取多少字节。</p></div></div></article><aside class="checklist-card"><p class="section-kicker">本节清单</p><h3>掌握后再继续</h3><label class="check-item"><input type="checkbox" data-progress="address" /><span>能解释变量、地址、指针的关系</span></label><label class="check-item"><input type="checkbox" data-progress="dereference" /><span>能读懂 <code>&amp;</code> 与 <code>*</code></span></label><label class="check-item"><input type="checkbox" data-progress="array-pointer" /><span>知道数组名常会退化为首元素地址</span></label><button id="completeLesson" class="secondary-button">完成本节</button></aside></section>
+      <section id="practice" class="section-block practice-section"><div class="section-heading"><div><p class="section-kicker">把知识变成手感</p><h2>从推演到独立编程</h2></div><span class="difficulty">12 个阶梯练习</span></div><div class="practice-grid"><div class="prompt-card"><span class="prompt-tag">预测输出 · 热身</span><h3>这段程序会输出什么？</h3><p>不要马上运行。先在脑中跟着指针走一遍。</p><pre><code>int n = 7;
+int *p = &amp;n;
+*p = *p + 5;
+printf("%d", n);</code></pre></div><div class="answer-card"><p>你的答案</p><div class="answer-row"><input id="answerInput" inputmode="numeric" placeholder="输入数字" /><button id="checkAnswer" class="primary-button small">提交</button></div><div id="answerFeedback" class="feedback">提示：<code>*p</code> 和 <code>n</code> 指向同一块内存。</div></div></div><div id="challengeList" class="challenge-list"></div></section>
+      <section id="quiz" class="section-block quiz-section"><div class="section-heading"><div><p class="section-kicker">检验理解</p><h2>12 题知识自测</h2></div><span id="quizScore" class="score-pill">0 / 12 正确</span></div><p class="quiz-note">每题都配有即时反馈。做错不要急着背答案，回到对应模块找出原因。</p><div id="quizList" class="quiz-list"></div></section>
+      <footer>循序渐进比一次学很多更重要。每一小节都要亲手写一遍。</footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

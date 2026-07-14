@@ -2,5 +2,8 @@
   "name": "c-path-learning",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "dev": "python3 -m http.server 4173 --bind 127.0.0.1" }
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "test": "node --test tests/learning-content.test.js"
+  }
 }

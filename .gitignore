@@ -1,0 +1,5 @@
+node_modules/
+legacy-source/
+coverage/
+.DS_Store
+npm-debug.log*

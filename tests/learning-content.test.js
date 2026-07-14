@@ -19,4 +19,6 @@ test('课程数据包含七天路径与实践学习字段', () => {
   assert.match(source, /调试与最佳实践/);
   assert.match(source, /综合项目实战/);
   assert.match(source, /short:'/);
+  assert.match(source, /legacyChapters/);
+  assert.match(source, /renderLegacyLibrary/);
 });

@@ -196,6 +196,26 @@ function renderCodeChecks() {
   document.querySelector('#quizScore').textContent = `${codeChecks.length} 个代码自测`;
 }
 
+const legacyChapters = [
+  ['ch01', '环境搭建与第一个程序'], ['ch02', '变量与数据类型'], ['ch03', '运算符与表达式'], ['ch04', '控制流程'],
+  ['ch05', '函数详解'], ['ch06', '数组与字符串'], ['ch07', '指针深入'], ['ch08', '结构体与联合体'],
+  ['ch09', '文件操作'], ['ch10', '内存管理与预处理器'], ['ch11', '调试与最佳实践'], ['ch12', '综合项目实战']
+];
+
+function renderLegacyLibrary() {
+  const tabs = document.querySelector('#legacyTabs');
+  if (!tabs || typeof chapters === 'undefined') return;
+  tabs.innerHTML = legacyChapters.map(([id, title], index) => `<button class="module-tab ${index === 0 ? 'selected' : ''}" data-legacy="${id}">第 ${index + 1} 章<strong>${title}</strong></button>`).join('');
+  const show = id => {
+    const source = chapters[id] || '';
+    const html = source.replace(/^# (.+)$/gm, '<h2>$1</h2>').replace(/^## (.+)$/gm, '<h3>$1</h3>').replace(/^### (.+)$/gm, '<h4>$1</h4>').replace(/```([\s\S]*?)```/g, '<pre class="lesson-code"><code>$1</code></pre>');
+    document.querySelector('#legacyLesson').innerHTML = `<article class="module-card legacy-reader">${html}</article>`;
+    document.querySelectorAll('[data-legacy]').forEach(tab => tab.classList.toggle('selected', tab.dataset.legacy === id));
+  };
+  document.querySelectorAll('[data-legacy]').forEach(tab => tab.addEventListener('click', () => show(tab.dataset.legacy)));
+  show('ch01');
+}
+
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-reveal]');
   if (!button) return;
@@ -237,3 +257,4 @@ renderBasics();
 renderCourse();
 renderChallenges();
 renderCodeChecks();
+renderLegacyLibrary();

@@ -20,7 +20,15 @@ const weeklyPlan = [
 
 const saved = JSON.parse(localStorage.getItem('c-path-progress') || '{}');
 saved.completedChapters = saved.completedChapters || [];
+saved.practiceDrafts = saved.practiceDrafts || {};
+saved.completedPractices = saved.completedPractices || {};
 let activeId = 'ch01';
+
+const practiceSteps = [
+  { type:'读代码', prompt:'阅读本章示例，写出你认为最容易出错的一行，并解释原因。', hint:'从变量初值、边界条件和资源生命周期三个角度检查。' },
+  { type:'补全代码', prompt:'根据本章重点，补全关键语句，使示例能达到预期结果。', hint:'先确定输入、输出和需要修改的变量。' },
+  { type:'独立编写', prompt:'完成下面的章节任务，并在本机 IDE 中用样例验证。', hint:'先写函数签名，再完成最小正确逻辑。' }
+];
 
 function save() { localStorage.setItem('c-path-progress', JSON.stringify(saved)); }
 function chapterById(id) { return unifiedChapters.find(chapter => chapter.id === id); }
@@ -60,11 +68,27 @@ function renderChapter() {
   const lesson = renderLessonMarkdown(source);
   const completed = saved.completedChapters.includes(chapter.id);
   document.querySelector('#chapterTitle').textContent = chapter.title;
-  document.querySelector('#chapterReader').innerHTML = `<div class="reader-lesson">${lesson}</div><aside class="chapter-tools"><p class="section-kicker">本章练习</p><h3>${chapter.practice}</h3><button class="reveal-button" data-reveal="chapter-answer">查看参考答案</button><pre id="chapter-answer" class="practice-answer hidden"><code>${chapter.answer}</code></pre><h4>学完要能做到</h4><ul>${chapter.review.map(item => `<li>${item}</li>`).join('')}</ul><button id="completeChapter" class="secondary-button">${completed ? '已完成本章 ✓' : '标记为已完成'}</button></aside>`;
+  document.querySelector('#chapterReader').innerHTML = `<div class="reader-lesson">${lesson}</div><aside class="chapter-tools"><p class="section-kicker">本章复盘</p><h4>学完要能做到</h4><ul>${chapter.review.map(item => `<li>${item}</li>`).join('')}</ul><button id="completeChapter" class="secondary-button">${completed ? '已完成本章 ✓' : '标记为已完成'}</button></aside><section id="practiceWorkspace" class="practice-workspace"></section>`;
   document.querySelector('#completeChapter').addEventListener('click', () => {
     if (!saved.completedChapters.includes(chapter.id)) saved.completedChapters.push(chapter.id);
     save(); updateProgress(); renderNav(document.querySelector('#chapterSearch').value); renderChapter();
   });
+  renderPracticeWorkspace(chapter);
+}
+
+function renderPracticeWorkspace(chapter) {
+  const activeStep = 0;
+  const render = stepIndex => {
+    const step = practiceSteps[stepIndex];
+    const key = `${chapter.id}-${stepIndex}`;
+    const task = stepIndex === 2 ? chapter.practice : step.prompt;
+    const answer = stepIndex === 2 ? chapter.answer : stepIndex === 1 ? chapter.answer : chapter.review.join('\n');
+    document.querySelector('#practiceWorkspace').innerHTML = `<div class="practice-workspace-head"><div><p class="section-kicker">动手练习</p><h2>写出来，才算学会</h2></div><div class="practice-steps">${practiceSteps.map((item, index) => `<button class="practice-step ${index === stepIndex ? 'active' : ''}" data-step="${index}"><span>${index + 1}</span>${item.type}</button>`).join('')}</div></div><div class="practice-panel"><div><span class="practice-type">${step.type}</span><h3>${task}</h3><p class="practice-constraint">验证样例：请在本机 IDE 中使用至少两组输入运行并记录结果。</p><textarea class="code-draft" data-draft="${key}" spellcheck="false" placeholder="在这里写你的 C 代码或解题思路...">${saved.practiceDrafts[key] || ''}</textarea><label class="practice-check"><input type="checkbox" data-practice-complete="${key}" ${saved.completedPractices[key] ? 'checked' : ''} /> 我已完成这一题</label></div><div class="practice-actions"><button class="reveal-button" data-reveal="hint-${key}">查看提示</button><p id="hint-${key}" class="practice-hint hidden">${step.hint}</p><button class="reveal-button" data-reveal="answer-${key}">查看参考答案</button><pre id="answer-${key}" class="practice-answer hidden"><code>${answer}</code></pre><p class="practice-review"><strong>复盘：</strong>${chapter.review[0]}</p></div></div>`;
+    document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => render(Number(button.dataset.step))));
+    document.querySelector('[data-draft]').addEventListener('input', event => { saved.practiceDrafts[event.target.dataset.draft] = event.target.value; save(); });
+    document.querySelector('[data-practice-complete]').addEventListener('change', event => { saved.completedPractices[event.target.dataset.practiceComplete] = event.target.checked; save(); });
+  };
+  render(activeStep);
 }
 
 function searchChapters(event) { renderNav(event.target.value); }

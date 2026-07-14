@@ -1,0 +1,49 @@
+.chapter-reader {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.chapter-end-review {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.chapter-end-review .section-kicker {
+  margin: 0;
+}
+
+.chapter-end-review h3 {
+  margin: 4px 0 6px;
+  font-size: 16px;
+}
+
+.chapter-end-review ul {
+  margin: 0;
+  padding-left: 19px;
+  color: #4f5d72;
+  font-size: 14px;
+}
+
+.chapter-end-review .secondary-button {
+  width: auto;
+  margin: 0;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .chapter-end-review {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .chapter-end-review .secondary-button {
+    width: 100%;
+  }
+}

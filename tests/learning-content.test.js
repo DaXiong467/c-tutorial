@@ -16,4 +16,6 @@ test('统一课程工作台包含12章、搜索和章节渲染', () => {
   assert.match(source, /renderPracticeWorkspace/);
   assert.match(source, /practiceDrafts/);
   assert.match(source, /reader\.querySelector\('\.reader-lesson'\)\.innerHTML = lesson/);
+  assert.match(source, /chapter-end-review/);
+  assert.doesNotMatch(source, /chapter-tools/);
 });

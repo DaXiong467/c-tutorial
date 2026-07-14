@@ -10,3 +10,9 @@ test('将旧教程常用 Markdown 转为课程 HTML', () => {
   assert.match(html, /<table>/);
   assert.match(html, /<pre><code class="language-c">int main/);
 });
+
+test('保留旧教程的多行 HTML 代码块和提示框结构', () => {
+  const html = renderLessonMarkdown('<div class="info-box">\n<h4>提示</h4>\n<p>内容</p>\n</div>\n\n<pre><code class="language-c">\nint n = 1;\n</code></pre>');
+  assert.match(html, /<div class="info-box">\s*<h4>提示<\/h4>\s*<p>内容<\/p>\s*<\/div>/);
+  assert.match(html, /<pre><code class="language-c">\s*int n = 1;\s*<\/code><\/pre>/);
+});

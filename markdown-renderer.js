@@ -11,7 +11,13 @@
   }
 
   function renderLessonMarkdown(markdown) {
-    const blocks = markdown.replace(/\r/g, '').split('\n');
+    const protectedBlocks = [];
+    const protectedMarkdown = markdown.replace(/<pre[\s\S]*?<\/pre>|<div class="(?:info-box|tip-box|warning-box|chapter-meta)"[\s\S]*?<\/div>/g, block => {
+      const token = `@@COURSE_BLOCK_${protectedBlocks.length}@@`;
+      protectedBlocks.push(block);
+      return token;
+    });
+    const blocks = protectedMarkdown.replace(/\r/g, '').split('\n');
     const html = [];
     let index = 0;
     while (index < blocks.length) {
@@ -48,7 +54,7 @@
         index++;
       }
     }
-    return html.join('\n');
+    return html.join('\n').replace(/@@COURSE_BLOCK_(\d+)@@/g, (_, index) => protectedBlocks[Number(index)]);
   }
 
   root.renderLessonMarkdown = renderLessonMarkdown;
